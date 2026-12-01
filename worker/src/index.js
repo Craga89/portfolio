@@ -393,8 +393,8 @@ export function cleanHit(body, origin) {
   return { path, referrer, device, sections, seconds, lang, offer };
 }
 
-/** @param {Request} request @param {Env} env @param {string} origin */
-async function hit(request, env, origin) {
+/** @param {Request} request @param {Env} env @param {string} origin @param {string} text the beacon's body */
+async function hit(request, env, origin, text) {
   if (
     !env.DB ||
     isTest(request) ||
@@ -408,7 +408,7 @@ async function hit(request, env, origin) {
   }
   let body = {};
   try {
-    body = JSON.parse(await request.text());
+    body = JSON.parse(text);
   } catch {
     return;
   } // not JSON: ignore the beacon
@@ -488,8 +488,11 @@ export default {
     const h = okOrigin ? cors(origin) : {};
     // Cookie-free visit counts, sent with navigator.sendBeacon (text/plain, so no preflight).
     if (url.pathname === '/hit') {
-      if (request.method === 'POST' && okOrigin)
-        await wait(hit(request, env, origin).catch((e) => console.log('hit failed:', errorMessage(e))));
+      if (request.method === 'POST' && okOrigin) {
+        // Read the body now: once the response is sent, Workers can't read it, and hit() runs after.
+        const text = await request.text().catch(() => '');
+        await wait(hit(request, env, origin, text).catch((e) => console.log('hit failed:', errorMessage(e))));
+      }
       return new Response(null, { status: 204, headers: h });
     }
     if (url.pathname === '/speak') {
