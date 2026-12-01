@@ -4,10 +4,14 @@
 import { stories } from '../stories.mjs';
 import { test, settle } from './axe.mjs';
 
+// Listed from the local build, so only when testing it. Against the live site (BASE_URL, the weekly
+// run) there's no build to list: the same catalogue was checked in CI before it was deployed.
+const list = process.env.BASE_URL ? [] : stories();
+
 for (const scheme of /** @type {const} */ (['dark', 'light'])) {
   test.describe(`components, ${scheme} @desktop`, () => {
     test.use({ colorScheme: scheme });
-    for (const s of stories()) {
+    for (const s of list) {
       test(s.name, async ({ page, axe }) => {
         await page.goto(s.path);
         await settle(page);
