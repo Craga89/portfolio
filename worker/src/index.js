@@ -393,19 +393,33 @@ export function cleanHit(body, origin) {
   return { path, referrer, device, sections, seconds, lang, offer };
 }
 
-/** @param {Request} request @param {Env} env @param {string} origin @param {string} text the beacon's body */
-async function hit(request, env, origin, text) {
+// A beacon is a few hundred bytes; anything much bigger isn't one.
+const MAX_HIT_BYTES = 2048;
+
+/**
+ * Whether to count a beacon: checked before its body is read, so bots, tests, oversized bodies and
+ * anyone over the rate limit cost nothing more.
+ * @param {Request} request @param {Env} env @param {string} origin
+ */
+async function admitHit(request, env, origin) {
   if (
     !env.DB ||
     isTest(request) ||
     BOT.test(request.headers.get('user-agent') || '') ||
-    /localhost|127\.0\.0\.1/.test(origin)
+    /localhost|127\.0\.0\.1/.test(origin) ||
+    Number(request.headers.get('content-length') || 0) > MAX_HIT_BYTES
   )
-    return;
+    return false;
   if (env.HIT_LIMITER) {
     const { success } = await env.HIT_LIMITER.limit({ key: request.headers.get('cf-connecting-ip') || 'anon' });
-    if (!success) return;
+    if (!success) return false;
   }
+  return true;
+}
+
+/** @param {Request} request @param {Env} env @param {string} origin @param {string} text the beacon's body */
+async function hit(request, env, origin, text) {
+  if (!env.DB) return;
   let body = {};
   try {
     body = JSON.parse(text);
@@ -488,8 +502,8 @@ export default {
     const h = okOrigin ? cors(origin) : {};
     // Cookie-free visit counts, sent with navigator.sendBeacon (text/plain, so no preflight).
     if (url.pathname === '/hit') {
-      if (request.method === 'POST' && okOrigin) {
-        // Read the body now: once the response is sent, Workers can't read it, and hit() runs after.
+      if (request.method === 'POST' && okOrigin && (await admitHit(request, env, origin))) {
+        // Read the body now: once the response is sent, Workers can't read it, and the insert runs after.
         const text = await request.text().catch(() => '');
         await wait(hit(request, env, origin, text).catch((e) => console.log('hit failed:', errorMessage(e))));
       }

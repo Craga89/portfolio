@@ -94,6 +94,37 @@ describe('visit beacons', () => {
     assert.deepEqual(DB.rows[0]?.args.slice(0, 1), ['/']);
   });
 
+  it("aren't read when over the rate limit or too big to be a beacon", async () => {
+    const DB = fakeDB();
+    let read = 0;
+    const beacon = (/** @type {boolean} */ allowed, /** @type {string} */ length) => {
+      const req = new Request('https://x/hit', {
+        method: 'POST',
+        headers: {
+          origin: ORIGIN,
+          'content-type': 'text/plain',
+          'user-agent': 'Mozilla/5.0 Chrome/150',
+          'content-length': length,
+        },
+        body: JSON.stringify({ path: '/' }),
+      });
+      req.text = async () => (read++, JSON.stringify({ path: '/' }));
+      const e = env({
+        DB,
+        AI: ai(() => ({ response: 'x' })),
+        HIT_LIMITER: { limit: async () => ({ success: allowed }) },
+      });
+      return worker.fetch(req, e);
+    };
+    assert.equal((await beacon(false, '14')).status, 204);
+    assert.equal((await beacon(true, '100000')).status, 204);
+    assert.equal(read, 0);
+    assert.equal(DB.rows.length, 0);
+    await beacon(true, '14');
+    assert.equal(read, 1);
+    assert.equal(DB.rows.length, 1);
+  });
+
   it('record the translated language and the offer, nothing else', () => {
     assert.equal(cleanHit({ path: '/', lang: 'de', offer: 'accepted' }, ORIGIN)?.lang, 'de');
     assert.equal(cleanHit({ path: '/', lang: 'de', offer: 'accepted' }, ORIGIN)?.offer, 'accepted');
