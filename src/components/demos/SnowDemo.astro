@@ -23,7 +23,7 @@ const ranges = [
 ---
 
 <figure class="snow" data-snow>
-  <div class="stage" data-stage data-backdrop="golden" role="img" aria-label="Snow falling and settling into a mound"></div>
+  <div class="stage" data-stage data-backdrop="eve" role="img" aria-label="Snow falling and settling into a mound"></div>
   <form class="panel" aria-label="Snow settings" data-controls>
     <label class="field">
       <span>Snow colour</span>
@@ -36,11 +36,11 @@ const ranges = [
     <label class="field">
       <span>Background</span>
       <select name="backdrop">
-        <option value="golden" selected>Golden hour</option>
-        <option value="dusk">Winter dusk</option>
-        <option value="candle">Candlelight</option>
-        <option value="evergreen">Evergreen</option>
-        <option value="midnight">Midnight</option>
+        <option value="eve" selected>Christmas Eve</option>
+        <option value="lights">Fairy lights</option>
+        <option value="holly">Holly berry</option>
+        <option value="fireside">Fireside</option>
+        <option value="aurora">Northern lights</option>
       </select>
     </label>
     {
@@ -184,37 +184,48 @@ const ranges = [
     overflow: hidden;
     border: 1px solid var(--line2);
     border-radius: 12px;
-    background: linear-gradient(135deg, rgb(255, 251, 232) 0%, rgb(255, 253, 244) 45%, rgb(255, 244, 194) 100%);
+    background: linear-gradient(180deg, rgb(11, 22, 51) 0%, rgb(27, 45, 92) 100%);
   }
-  /* The backgrounds keep the middle light and put their colour at the edges, where the snow shows most. */
-  .stage[data-backdrop='golden'] {
+  /* Festive backgrounds, dark enough for white snow to show, drawn with gradients only. */
+  .stage[data-backdrop='eve'] {
     background:
-      radial-gradient(60% 55% at 50% 50%, rgba(255, 251, 236, 0.95) 0%, rgba(255, 249, 228, 0.75) 50%, rgba(255, 246, 215, 0) 100%),
-      radial-gradient(120% 95% at 100% 0%, rgb(255, 196, 0) 0%, rgba(255, 196, 0, 0.55) 30%, rgba(255, 205, 40, 0) 62%),
-      radial-gradient(90% 80% at 0% 100%, rgba(250, 175, 45, 0.75) 0%, rgba(250, 175, 45, 0) 58%),
-      linear-gradient(135deg, rgb(252, 214, 120) 0%, rgb(254, 226, 150) 45%, rgb(248, 190, 70) 100%);
+      radial-gradient(circle at 14% 18%, rgb(255 255 255 / 0.8) 0 1px, transparent 2px),
+      radial-gradient(circle at 37% 9%, rgb(255 255 255 / 0.6) 0 1px, transparent 2px),
+      radial-gradient(circle at 63% 22%, rgb(255 255 255 / 0.7) 0 1px, transparent 2px),
+      radial-gradient(circle at 86% 12%, rgb(255 255 255 / 0.9) 0 1.5px, transparent 2.5px),
+      radial-gradient(circle at 78% 34%, rgb(255 255 255 / 0.5) 0 1px, transparent 2px),
+      radial-gradient(90% 45% at 50% 115%, rgb(255 176 90 / 0.5) 0%, rgb(255 150 80 / 0.15) 45%, transparent 75%),
+      linear-gradient(180deg, rgb(9 18 44) 0%, rgb(24 40 86) 62%, rgb(52 58 104) 100%);
   }
-  .stage[data-backdrop='dusk'] {
+  .stage[data-backdrop='lights'] {
     background:
-      radial-gradient(62% 60% at 50% 52%, rgb(255, 252, 242) 0%, rgba(255, 251, 238, 0.96) 52%, rgba(255, 248, 232, 0) 100%),
-      radial-gradient(70% 65% at 100% 0%, rgba(255, 196, 120, 0.9) 0%, rgba(255, 180, 140, 0.35) 30%, rgba(255, 170, 160, 0) 60%),
-      linear-gradient(180deg, rgb(84, 102, 160) 0%, rgb(140, 150, 200) 55%, rgb(206, 186, 214) 100%);
+      radial-gradient(circle at 10% 16%, rgb(255 196 90 / 0.55) 0, transparent 34px),
+      radial-gradient(circle at 26% 30%, rgb(255 92 92 / 0.45) 0, transparent 40px),
+      radial-gradient(circle at 44% 14%, rgb(120 220 150 / 0.4) 0, transparent 30px),
+      radial-gradient(circle at 61% 28%, rgb(255 196 90 / 0.5) 0, transparent 44px),
+      radial-gradient(circle at 77% 12%, rgb(120 170 255 / 0.4) 0, transparent 32px),
+      radial-gradient(circle at 92% 30%, rgb(255 92 92 / 0.45) 0, transparent 38px),
+      radial-gradient(circle at 18% 62%, rgb(255 196 90 / 0.25) 0, transparent 56px),
+      radial-gradient(circle at 84% 66%, rgb(120 220 150 / 0.22) 0, transparent 60px),
+      linear-gradient(180deg, rgb(16 30 24) 0%, rgb(22 40 32) 100%);
   }
-  .stage[data-backdrop='candle'] {
+  .stage[data-backdrop='holly'] {
     background:
-      radial-gradient(62% 60% at 50% 52%, rgb(255, 250, 235) 0%, rgba(255, 247, 225, 0.95) 50%, rgba(255, 240, 205, 0) 100%),
-      radial-gradient(110% 90% at 100% 0%, rgb(255, 196, 0) 0%, rgba(255, 180, 0, 0.5) 30%, rgba(255, 170, 0, 0) 60%),
-      linear-gradient(135deg, rgb(238, 150, 50) 0%, rgb(246, 176, 72) 50%, rgb(222, 118, 36) 100%);
+      radial-gradient(70% 60% at 100% 0%, rgb(255 200 110 / 0.35) 0%, transparent 60%),
+      radial-gradient(80% 80% at 45% 40%, rgb(172 34 50) 0%, rgb(122 18 34) 55%, rgb(70 10 22) 100%);
   }
-  .stage[data-backdrop='evergreen'] {
+  .stage[data-backdrop='fireside'] {
     background:
-      radial-gradient(62% 60% at 50% 52%, rgb(255, 252, 240) 0%, rgba(253, 250, 236, 0.96) 52%, rgba(240, 244, 228, 0) 100%),
-      linear-gradient(160deg, rgb(40, 88, 66) 0%, rgb(64, 116, 88) 50%, rgb(32, 74, 56) 100%);
+      radial-gradient(90% 60% at 50% 118%, rgb(255 190 80 / 0.95) 0%, rgb(232 110 36 / 0.65) 32%, transparent 72%),
+      radial-gradient(60% 40% at 15% 110%, rgb(255 140 50 / 0.45) 0%, transparent 70%),
+      linear-gradient(180deg, rgb(36 18 12) 0%, rgb(84 34 16) 100%);
   }
-  .stage[data-backdrop='midnight'] {
+  .stage[data-backdrop='aurora'] {
     background:
-      radial-gradient(62% 60% at 50% 52%, rgb(255, 252, 242) 0%, rgba(250, 248, 240, 0.96) 50%, rgba(226, 232, 244, 0.5) 75%, rgba(200, 212, 235, 0) 100%),
-      linear-gradient(180deg, rgb(14, 27, 56) 0%, rgb(30, 48, 92) 100%);
+      radial-gradient(60% 28% at 30% 22%, rgb(80 240 170 / 0.45) 0%, transparent 70%),
+      radial-gradient(55% 22% at 62% 34%, rgb(90 220 200 / 0.3) 0%, transparent 70%),
+      radial-gradient(45% 24% at 78% 18%, rgb(176 120 255 / 0.35) 0%, transparent 70%),
+      linear-gradient(180deg, rgb(6 20 32) 0%, rgb(10 40 50) 100%);
   }
   .panel {
     display: grid;
