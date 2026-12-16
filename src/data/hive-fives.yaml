@@ -20,7 +20,7 @@ line-manager:
   quote: '… I never had a line manager/ head of engineering as good as you.'
 iso-27001:
   date: 2023-10
-  dept: Operations
+  dept: Information Security
   quote: 'Thank you for your time, support, and input with the ISO 27001 recertification!'
 technical-questions:
   date: 2023-09
@@ -28,7 +28,7 @@ technical-questions:
   quote: 'You jumped on those 300+ technical questions … in record time'
 patience:
   date: 2023-07
-  dept: Operations
+  dept: Finance
   quote: 'If patience is a virtue, you must be the most virtuous of all!'
 problem-you-cant-fix:
   date: 2023-03
@@ -36,7 +36,7 @@ problem-you-cant-fix:
   quote: "Is there a problem you can't fix?!"
 saint-craga:
   date: 2022-06
-  dept: Operations
+  dept: Finance
   quote: 'Saint Craga, patron saint of Slack pestering patience!'
 so-chill:
   date: 2021-09
