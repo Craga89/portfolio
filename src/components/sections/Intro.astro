@@ -7,11 +7,13 @@ import { Picture } from 'astro:assets';
 import { getEntry, render } from 'astro:content';
 import portrait from '../../assets/portrait.webp';
 import portraitNight from '../../assets/portrait-night.webp';
+import portraitFestive from '../../assets/portrait-festive.webp';
+import portraitFestiveNight from '../../assets/portrait-festive-night.webp';
 import ContactLinks from '../home/ContactLinks.astro';
 import Focus from '../home/Focus.astro';
 import Icon from '../Icon.astro';
 import { components } from '../mdx';
-import { EMAIL, NAME, PORTRAIT_ALT, PORTRAIT_ALT_NIGHT, ROLE } from '../../site';
+import { EMAIL, NAME, PORTRAIT_ALT, PORTRAIT_ALT_FESTIVE, PORTRAIT_ALT_FESTIVE_NIGHT, PORTRAIT_ALT_NIGHT, ROLE } from '../../site';
 
 const intro = await getEntry('sections', 'intro');
 if (!intro) throw new Error('src/content/sections/intro.mdx is missing');
@@ -23,6 +25,18 @@ const HANGERS = 'M241 124 V117 M315 124 V92 M389 124 V75 M463 124 V66 M537 124 V
 // Fireworks over the bridge when it's lit: six bursts of twelve sparks.
 const BURSTS = [0, 1, 2, 3, 4, 5];
 const SPARKS = Array.from({ length: 12 }, (_, i) => i);
+// In season, snow settled along the top of the window: lumps of different widths and heights,
+// drawn 1600 wide and cut to the window's width.
+const CAP = (() => {
+  let d = 'M0 16 V11';
+  for (let x = 0, k = 0; x < 1600; k++) {
+    const w = 26 + ((k * 37) % 30);
+    const h = 5 + ((k * 13) % 7);
+    d += ` Q${x + w / 2} ${10 - h} ${x + w} ${9 + (k % 2)}`;
+    x += w;
+  }
+  return `${d} V16 Z`;
+})();
 const RIVER = 'M0 182 Q40 176 80 182 T160 182 T240 182 T320 182 T400 182 T480 182 T560 182 T640 182 T720 182 T800 182 T880 182 T960 182 T1040 182';
 ---
 
@@ -37,18 +51,20 @@ const RIVER = 'M0 182 Q40 176 80 182 T160 182 T240 182 T320 182 T400 182 T480 18
       <path class="river" d={RIVER}></path>
     </svg>
     <div class="fw" aria-hidden="true">{BURSTS.map(() => <span class="burst">{SPARKS.map(() => <i></i>)}</span>)}</div>
-    <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span translate="no">craig@newcastle: ~</span></div>
+    <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span translate="no">craig@<span class="not-festive">newcastle</span><span class="when-festive">north-pole</span>: ~</span></div>
     <div class="body">
       <div class="top">
         <div class="who">
-          <p class="pr" translate="no">$ whoami</p>
+          <p class="pr" translate="no">$ whoami<span class="when-festive"> --festive</span></p>
           <h1>{NAME}</h1>
           <p class="role">{ROLE.split(' · ').map((part, i, all) => <>{i > 0 && ' '}<span>{part}{i < all.length - 1 && ' ·'}</span></>)}</p>
         </div>
         <figure class="ph">
-          {/* Daytime in the light theme, lamplight in the dark one. Only the one showing is fetched (the other is display: none and lazy). The whole <picture> is hidden, not just its image, so the hidden one doesn't take up a gap in the column. */}
-          <Picture pictureAttributes={{ class: 'when-light' }} src={portrait} alt={PORTRAIT_ALT} formats={['avif', 'webp']} widths={[96, 192, 352]} sizes="(max-width: 600px) 120px, 200px" loading="lazy" />
-          <Picture pictureAttributes={{ class: 'when-dark' }} src={portraitNight} alt={PORTRAIT_ALT_NIGHT} formats={['avif', 'webp']} widths={[96, 192, 352]} sizes="(max-width: 600px) 120px, 200px" loading="lazy" />
+          {/* Daytime in the light theme, lamplight in the dark one, and in a Santa hat in season (html[data-festive]). Only the one showing is fetched (the others are display: none and lazy). The whole <picture> is hidden, not just its image, so the hidden ones don't take up a gap in the column. */}
+          <Picture pictureAttributes={{ class: 'when-light not-festive' }} src={portrait} alt={PORTRAIT_ALT} formats={['avif', 'webp']} widths={[96, 192, 352]} sizes="(max-width: 600px) 120px, 200px" loading="lazy" />
+          <Picture pictureAttributes={{ class: 'when-dark not-festive' }} src={portraitNight} alt={PORTRAIT_ALT_NIGHT} formats={['avif', 'webp']} widths={[96, 192, 352]} sizes="(max-width: 600px) 120px, 200px" loading="lazy" />
+          <Picture pictureAttributes={{ class: 'when-light when-festive' }} src={portraitFestive} alt={PORTRAIT_ALT_FESTIVE} formats={['avif', 'webp']} widths={[96, 192, 352]} sizes="(max-width: 600px) 120px, 200px" loading="lazy" />
+          <Picture pictureAttributes={{ class: 'when-dark when-festive' }} src={portraitFestiveNight} alt={PORTRAIT_ALT_FESTIVE_NIGHT} formats={['avif', 'webp']} widths={[96, 192, 352]} sizes="(max-width: 600px) 120px, 200px" loading="lazy" />
           <figcaption aria-hidden="true" translate="no">portrait.webp</figcaption>
         </figure>
       </div>
@@ -58,6 +74,7 @@ const RIVER = 'M0 182 Q40 176 80 182 T160 182 T240 182 T320 182 T400 182 T480 18
       <p class="cta"><a class="c-btn" href="#contact">./get-in-touch</a><a class="cv" href={url('/cv.pdf')} translate="no">cat cv.pdf</a><span class="cursor" aria-hidden="true"></span></p>
     </div>
   </div>
+  <svg class="cap when-festive" viewBox="0 0 1600 16" preserveAspectRatio="xMinYMax slice" aria-hidden="true" focusable="false"><path d={CAP}></path></svg>
   <div class="mcta">
     <ContactLinks />
     <button type="button" class="motion" data-motion-toggle><span class="when-moving"><Icon name="pause" size={14} />pause animations</span><span class="when-still"><Icon name="play" size={14} />play animations</span></button>
@@ -302,6 +319,21 @@ const RIVER = 'M0 182 Q40 176 80 182 T160 182 T240 182 T320 182 T400 182 T480 18
     }
   }
   /* The window: a panel with a title bar, with the bridge drawn inside it behind the text. */
+  .intro {
+    position: relative;
+  }
+  /* The snow on the window in season: on its top edge, between the rounded corners. */
+  .cap {
+    position: absolute;
+    top: -1px; /* the window starts 8px down (.intro's padding), and the snow sits 9px above it */
+    inset-inline: 12px;
+    z-index: 1;
+    width: calc(100% - 24px);
+    height: 16px;
+    fill: #f6f9ff;
+    filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.25));
+    pointer-events: none;
+  }
   .term {
     position: relative;
     isolation: isolate;
@@ -334,7 +366,7 @@ const RIVER = 'M0 182 Q40 176 80 182 T160 182 T240 182 T320 182 T400 182 T480 18
   .bar i:nth-child(3) {
     background: #28c840;
   }
-  .bar span {
+  .bar > span {
     margin-inline-start: 10px;
   }
   .body {

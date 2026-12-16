@@ -298,6 +298,19 @@ kbd {
 
 /* Text for one theme only, such as a toggle's "light theme" / "dark theme". Hidden text isn't read
    out, so the accessible name follows the theme without script. Without script the page is dark. */
+/* In season (html[data-festive], 1 December to 6 January): the festive touches, on screen only.
+   Print always gets the everyday page. */
+@media screen {
+  :root:not([data-festive]) .when-festive,
+  :root[data-festive] .not-festive {
+    display: none !important;
+  }
+}
+@media print {
+  .when-festive {
+    display: none !important;
+  }
+}
 :root[data-theme='dark'] .when-light,
 :root:not([data-theme]) .when-light,
 :root[data-theme='light'] .when-dark {

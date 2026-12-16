@@ -11,10 +11,13 @@
  * prerendered page, once it's shown), so the page waits for them, up to 300 ms (base.css). The
  * moment they arrived is kept in data-fold-at, for the preview bar.
  *
+ * In season (1 December to 6 January, as in scripts/demos/season.js), html gets data-festive,
+ * so the festive touches (.when-festive in base.css) are there from the first paint.
+ *
  * And the sidebar keeps its scroll position from page to page (saved as a page is left, put back
  * before the next one is shown).
  */
-export const THEME_BOOT = `try{var d=document.documentElement,t=localStorage.getItem('theme'),l=t?t==='light':matchMedia('(prefers-color-scheme: light)').matches;d.dataset.theme=l?'light':'dark';if(localStorage.getItem('motion')==='off')d.dataset.motion='off';if(t){document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.content=m.dataset[l?'light':'dark']});var f=document.querySelector('link[rel="icon"]');if(f)f.href=f.href.replace(/favicon(-dark|-light)?\\.svg/,'favicon-'+(l?'light':'dark')+'.svg')}}catch(e){}
+export const THEME_BOOT = `try{var d=document.documentElement,t=localStorage.getItem('theme'),l=t?t==='light':matchMedia('(prefers-color-scheme: light)').matches;d.dataset.theme=l?'light':'dark';if(localStorage.getItem('motion')==='off')d.dataset.motion='off';var n=new Date();if(n.getMonth()===11||n.getMonth()===0&&n.getDate()<=6)d.dataset.festive='';if(t){document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.content=m.dataset[l?'light':'dark']});var f=document.querySelector('link[rel="icon"]');if(f)f.href=f.href.replace(/favicon(-dark|-light)?\\.svg/,'favicon-'+(l?'light':'dark')+'.svg')}}catch(e){}
 function vt(e){var v=e.viewTransition;if(e.type==='pagereveal')d.dataset.vt=v?'yes':'no';if(!v)return;[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p&&p.catch(function(){})});try{if(localStorage.getItem('motion')==='off')v.skipTransition()}catch(x){}}
 addEventListener('pageswap',vt);addEventListener('pagereveal',vt);
 function side(){return document.querySelector('.side .inner')}
