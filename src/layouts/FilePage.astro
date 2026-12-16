@@ -11,11 +11,13 @@ type Props = BaseProps & {
   tips?: boolean;
 };
 const { tips, ...base } = Astro.props;
+// The frosted lane behind the text while it snows: the whole page, or the column beside the sidebar.
+const side = Astro.slots.has('side');
 ---
 
 <Base {...base}>
   <slot name="head" slot="head" />
-  <div class="sp">
+  <div class:list={['sp', !side && 'c-lane']}>
     <header class="top">
       <a class="home" href={url('/')}><span class="c-dot" aria-hidden="true"></span>craigthompson.dev</a>
       <div class="tools">
@@ -26,7 +28,7 @@ const { tips, ...base } = Astro.props;
         <button type="button" class="b" data-motion-toggle><span class="when-moving">pause animations</span><span class="when-still">play animations</span></button>
       </div>
     </header>
-    <main class="main">
+    <main class:list={['main', side && 'c-lane']}>
       <slot />
     </main>
     <slot name="side" />

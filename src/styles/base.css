@@ -24,6 +24,23 @@ body {
 html[data-snow] body {
   background: transparent;
 }
+/* While it snows, a frosted lane behind a page's text column, so the snow blurs behind the text
+   instead of crossing it, and stays sharp in the margins. It's drawn behind the column rather than
+   on it: a backdrop-filter on the column would anchor the fixed elements inside it (the blog's
+   reading progress bar) to the column instead of the window. */
+html[data-snow] .c-lane {
+  position: relative;
+}
+html[data-snow] .c-lane::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--glass-lane);
+  backdrop-filter: var(--glass-blur);
+  mask-image: linear-gradient(to right, transparent, #000 32px, #000 calc(100% - 32px), transparent);
+  pointer-events: none;
+}
 @media print {
   html[data-snow] body > canvas {
     display: none;

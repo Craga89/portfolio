@@ -61,15 +61,19 @@
 :root {
   --glass-panel: var(--panel);
   --glass-blur: none;
+  --glass-lane: transparent;
 }
 :root[data-snow] {
   --glass-panel: color-mix(in srgb, var(--panel) 78%, transparent);
   --glass-blur: blur(5px);
+  /* Behind text with no panel of its own (.c-lane in base.css): the page's background, frosted. */
+  --glass-lane: color-mix(in srgb, var(--bg) 82%, transparent);
 }
 @media (prefers-contrast: more), (prefers-reduced-transparency: reduce) {
   :root[data-snow] {
     --glass-panel: var(--panel);
     --glass-blur: none;
+    --glass-lane: var(--bg);
   }
 }
 
