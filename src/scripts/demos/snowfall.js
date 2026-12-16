@@ -16,6 +16,7 @@
  * @property {string} [color] RGB of the snow, fixed when it starts
  * @property {string} [shadow] soft shadow under each flake
  * @property {number} [zIndex] behind content; use e.g. 9999 to snow over the page
+ * @property {number | null} [pileZIndex] draw the mound on its own layer, e.g. over the page while the snow falls behind it
  * @property {boolean} [autoplay] start straight away
  * @property {HTMLElement | null} [target] an element to snow inside; none = the whole window
  */
@@ -36,23 +37,32 @@ export function snowfall(options = {}) {
     color: '255, 255, 255', // RGB of the snow, fixed when it starts
     shadow: 'rgba(0, 8, 24, 0.22)', // soft shadow under each flake
     zIndex: -1, // behind content; use e.g. 9999 to snow over the page
+    pileZIndex: /** @type {number | null} */ (null), // the mound on its own layer; null = with the snow
     autoplay: !prefersReducedMotion,
     target: /** @type {HTMLElement | null} */ (null), // an element to snow inside; null = the whole window
     ...options,
   };
 
-  const canvas = document.createElement('canvas');
-  Object.assign(canvas.style, {
-    position: opts.target ? 'absolute' : 'fixed',
-    inset: '0',
-    width: '100%',
-    height: '100%',
-    pointerEvents: 'none',
-    zIndex: String(opts.zIndex),
-  });
-  canvas.setAttribute('aria-hidden', 'true');
-  (opts.target || document.body).prepend(canvas);
+  /** @param {number} z */
+  const makeCanvas = (z) => {
+    const c = document.createElement('canvas');
+    Object.assign(c.style, {
+      position: opts.target ? 'absolute' : 'fixed',
+      inset: '0',
+      width: '100%',
+      height: '100%',
+      pointerEvents: 'none',
+      zIndex: String(z),
+    });
+    c.setAttribute('aria-hidden', 'true');
+    (opts.target || document.body).prepend(c);
+    return c;
+  };
+  const canvas = makeCanvas(opts.zIndex);
   const ctx = /** @type {CanvasRenderingContext2D} */ (canvas.getContext('2d'));
+  // The mound draws on the same canvas, or on its own layer when pileZIndex is set
+  const pileCanvas = opts.pileZIndex === null ? canvas : makeCanvas(opts.pileZIndex);
+  const pctx = /** @type {CanvasRenderingContext2D} */ (pileCanvas.getContext('2d'));
 
   /** @param {number} min @param {number} max */
   const rand = (min, max) => Math.random() * (max - min) + min;
@@ -229,25 +239,25 @@ export function snowfall(options = {}) {
 
   const drawPile = () => {
     if (!shown.length) return;
-    ctx.beginPath();
-    ctx.moveTo(0, height);
-    ctx.lineTo(0, height - shown[0]);
+    pctx.beginPath();
+    pctx.moveTo(0, height);
+    pctx.lineTo(0, height - shown[0]);
     for (let i = 1; i < shown.length; i++) {
       const prevX = (i - 1) * COLUMN;
       const midX = prevX + COLUMN / 2;
       const midY = height - (shown[i - 1] + shown[i]) / 2;
-      ctx.quadraticCurveTo(prevX, height - shown[i - 1], midX, midY);
+      pctx.quadraticCurveTo(prevX, height - shown[i - 1], midX, midY);
     }
-    ctx.lineTo(width, height - shown[shown.length - 1]);
-    ctx.lineTo(width, height);
-    ctx.closePath();
-    ctx.save();
-    ctx.globalAlpha = 1;
-    ctx.shadowColor = opts.shadow;
-    ctx.shadowBlur = 8;
-    ctx.fillStyle = 'rgb(' + opts.color + ')';
-    ctx.fill();
-    ctx.restore();
+    pctx.lineTo(width, height - shown[shown.length - 1]);
+    pctx.lineTo(width, height);
+    pctx.closePath();
+    pctx.save();
+    pctx.globalAlpha = 1;
+    pctx.shadowColor = opts.shadow;
+    pctx.shadowBlur = 8;
+    pctx.fillStyle = 'rgb(' + opts.color + ')';
+    pctx.fill();
+    pctx.restore();
   };
 
   // Start with a thin layer and a few drifts in random places, so the page doesn't open on bare ground
@@ -300,9 +310,14 @@ export function snowfall(options = {}) {
     const dpr = window.devicePixelRatio || 1;
     width = opts.target ? opts.target.clientWidth : window.innerWidth;
     height = opts.target ? opts.target.clientHeight : window.innerHeight;
-    canvas.width = width * dpr;
-    canvas.height = height * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    for (const [c, x] of /** @type {const} */ ([
+      [canvas, ctx],
+      [pileCanvas, pctx],
+    ])) {
+      c.width = width * dpr;
+      c.height = height * dpr;
+      x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
     syncDots();
     // Keep the mound's shape when the window changes size
     const columns = Math.ceil(width / COLUMN) + 1;
@@ -338,6 +353,7 @@ export function snowfall(options = {}) {
     const dt = Math.min(Math.max((now - last) / 1000, 0), 0.05);
     last = now;
     ctx.clearRect(0, 0, width, height);
+    if (pctx !== ctx) pctx.clearRect(0, 0, width, height);
 
     for (const d of dots) {
       d.phase += dt;
@@ -429,6 +445,7 @@ export function snowfall(options = {}) {
       if (observer) observer.disconnect();
       else window.removeEventListener('resize', resize);
       canvas.remove();
+      pileCanvas.remove();
     },
     /** @param {SnowOptions} next */
     set(next) {

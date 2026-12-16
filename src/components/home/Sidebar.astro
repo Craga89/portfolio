@@ -39,6 +39,8 @@ const built = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 's
         <Icon name="clock" size={14} />
         <span class="time-t"><span class="time-v" aria-hidden="true"><span data-clock-h></span><span class="colon">:</span><span data-clock-m></span><span class="off" data-clock-off></span></span><span class="c-sr" data-clock-sr></span> in Newcastle</span>
       </span>
+      {/* In season only: filled in by scripts/festive.ts. */}
+      <span class="time when-festive"><Icon name="tree" size={14} /><span class="time-t" data-festive-line>Season's greetings</span></span>
       <a class="open" href={to('open-to-roles')}>open to new roles</a>
     </div>
     <div class="exprow">
@@ -91,7 +93,8 @@ const built = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 's
     /* Stays put between pages, rather than fading with the page (Base.astro's view transitions). */
     view-transition-name: side;
     border-inline-start: 1px solid var(--line2);
-    background: var(--panel);
+    background: var(--glass-panel);
+    backdrop-filter: var(--glass-blur);
   }
   .inner {
     position: sticky;

@@ -63,7 +63,8 @@ const recs = await getCollection('recommendations').then((all) => all.sort((a, b
     padding: 24px;
     border: 1px solid var(--line2);
     border-radius: 12px;
-    background: var(--panel);
+    background: var(--glass-panel);
+    backdrop-filter: var(--glass-blur);
     transition:
       transform 0.25s ease,
       border-color 0.25s ease;

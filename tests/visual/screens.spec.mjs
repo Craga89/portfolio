@@ -9,12 +9,14 @@ const STEADY =
   '[data-clock],[data-built],[data-chat]{visibility:hidden!important} html{scroll-behavior:auto!important}';
 
 /**
- * @typedef {{ name: string, width: number, height: number, scheme: 'dark' | 'light', mobile?: boolean, path?: string, el?: string, full?: boolean }} View
+ * @typedef {{ name: string, width: number, height: number, scheme: 'dark' | 'light', mobile?: boolean, path?: string, el?: string, full?: boolean, festive?: boolean }} View
  * @type {View[]}
  */
 const VIEWS = [
   { name: 'home-desktop-dark', width: 1440, height: 900, scheme: 'dark' },
   { name: 'home-desktop-light', width: 1440, height: 900, scheme: 'light' },
+  // In season: the Santa hat portrait, the snow on the window, the countdown and the prompt.
+  { name: 'home-festive-dark', width: 1440, height: 900, scheme: 'dark', festive: true },
   { name: 'home-mobile-dark', width: 390, height: 844, scheme: 'dark', mobile: true },
   { name: 'home-mobile-light', width: 390, height: 844, scheme: 'light', mobile: true },
   { name: 'home-fold', width: 616, height: 816, scheme: 'light', mobile: true },
@@ -45,6 +47,9 @@ for (const v of VIEWS) {
     });
 
     test(v.name, async ({ page }) => {
+      // A fixed date, so the festive touches (1 December to 6 January) don't come and go: out of
+      // season, or 16 December for the festive view.
+      await page.clock.setFixedTime(v.festive ? new Date(2026, 11, 16, 12) : new Date(2026, 5, 15, 12));
       await page.goto(v.path || '/');
       await addStyle(page, STEADY);
       await page.evaluate(() => document.fonts.ready);
