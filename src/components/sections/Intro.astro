@@ -346,6 +346,7 @@ const RIVER = 'M0 182 Q40 176 80 182 T160 182 T240 182 T320 182 T400 182 T480 18
   }
   /* The lumps along the top, between the corners, cut to the window's width. */
   .cap-m {
+    overflow: hidden !important; /* cut at the window's width (the corners need overflow) */
     top: -13px;
     inset-inline: 22px;
     width: calc(100% - 44px);
