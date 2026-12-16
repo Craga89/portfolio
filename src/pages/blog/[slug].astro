@@ -1,8 +1,9 @@
 ---
-// A post from the old blog, kept as it was written.
+// A blog post: a new one, or one from the old blog, kept as it was written.
 import { url } from '../../lib/url';
 import type { GetStaticPaths } from 'astro';
 import { render } from 'astro:content';
+import SnowDemo from '../../components/demos/SnowDemo.astro';
 import FilePage from '../../layouts/FilePage.astro';
 import Crumb from '../../components/page/Crumb.astro';
 import Cta from '../../components/page/Cta.astro';
@@ -17,7 +18,7 @@ export const getStaticPaths = (async () => {
 
 const { all, i } = Astro.props;
 const post = all[i];
-const { title, date, tags, original, archived } = post.data;
+const { title, date, tags, original, archived, demo } = post.data;
 const { Content } = await render(post);
 const newer = all[i - 1];
 const older = all[i + 1];
@@ -51,10 +52,15 @@ const ld = {
       <p class="k"><time datetime={iso}>{long}</time> · {post.minutes} min read</p>
       <h1 data-vt={`p-${post.slug}`}>{title}</h1>
       {tags.length > 0 && <ul class="tags" aria-label="Tags">{tags.map((t) => <li>{t}</li>)}</ul>}
-      <p class="note">
-        First published on my old blog{original && <> (<a href={archived || original}>{new URL(original).host}</a>)</>} in {month}, and kept as it was written. Some code and links are out of date.
-      </p>
+      {
+        original && (
+          <p class="note">
+            First published on my old blog (<a href={archived || original}>{new URL(original).host}</a>) in {month}, and kept as it was written. Some code and links are out of date.
+          </p>
+        )
+      }
     </header>
+    {demo === 'snow' && <SnowDemo />}
     <div class="b"><Content /></div>
   </article>
   <nav class="pn" aria-label="More posts">

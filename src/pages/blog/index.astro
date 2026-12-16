@@ -1,9 +1,9 @@
 ---
-// The blog: every post from the old craigsworks blogs, newest first, by year.
+// The blog: every post, new and from the old craigsworks blogs, newest first, by year.
 import { url } from '../../lib/url';
 import FilePage from '../../layouts/FilePage.astro';
 import Cta from '../../components/page/Cta.astro';
-import { posts } from '../../lib/posts';
+import { intro, posts } from '../../lib/posts';
 import { author } from '../../lib/seo';
 import { SITE } from '../../site';
 
@@ -11,7 +11,7 @@ const all = await posts();
 const year = (p: (typeof all)[number]) => p.data.date.getUTCFullYear();
 const years = [...new Set(all.map(year))];
 const span = `${years.at(-1)}–${years[0]}`;
-const description = `${all.length} posts from Craig Thompson's old blog on craigsworks.com, ${span}: JavaScript, qTip2, Knockout, Durandal, webpack and more.`;
+const description = `${all.length} posts by Craig Thompson, ${span}, most from his old blog on craigsworks.com: JavaScript, qTip2, Knockout, Durandal, webpack and more.`;
 const ld = {
   '@context': 'https://schema.org',
   '@type': 'Blog',
@@ -27,7 +27,7 @@ const dayMonth = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', mo
 <FilePage title="Blog · Craig Thompson" description={description} path="blog/" image="/blog/og.png" imageAlt={`Blog: ${all.length} posts, ${span}. Craig Thompson`} ld={ld} mono>
   <p class="crumb">$ ls -t <a href={url('/#blog')}>blog/</a></p>
   <h1 class="c-sr">Blog</h1>
-  <p class="intro">{all.length} posts from my old blog on craigsworks.com, {span}, kept as they were written. Some of the tools have since moved on.</p>
+  <p class="intro">{intro(all)}</p>
   {
     years.map((y) => (
       <>

@@ -4,16 +4,14 @@ import { url } from '../../lib/url';
 import Section from '../home/Section.astro';
 import Ledger from '../home/Ledger.astro';
 import LedgerItem from '../home/LedgerItem.astro';
-import { posts } from '../../lib/posts';
+import { intro, posts } from '../../lib/posts';
 
 const SHOWN = 8;
 const all = await posts();
-const years = all.map((p) => p.data.date.getUTCFullYear());
-const span = `${Math.min(...years)}–${Math.max(...years)}`;
 ---
 
 <Section id="blog" cmd="ls -t ./blog" note="writing" file="blog/" gap={8}>
-  <p class="intro">{all.length} posts from my old blog on craigsworks.com, {span}, kept as they were written. Some of the tools have since moved on.</p>
+  <p class="intro">{intro(all)}</p>
   <Ledger label="Blog posts, newest first">
     {
       all.map((p, i) => (

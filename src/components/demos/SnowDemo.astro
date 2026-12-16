@@ -1,0 +1,330 @@
+---
+// The snowfall demo for the blog post adjustable-snowfall: the snow in a box, with its settings beside
+// it, and the snippet to copy (src/scripts/demos/snowfall.js, as written, with the chosen settings,
+// set to snow only from 1 December to 6 January).
+const range = (id: string, label: string, min: number, max: number, step: number, value: number) => ({
+  id,
+  label,
+  min,
+  max,
+  step,
+  value,
+});
+const ranges = [
+  range('density', 'Dots', 0, 3, 0.1, 0.7),
+  range('snowflakes', 'Snowflake frequency', 0, 4, 0.1, 1),
+  range('maxSnowflakes', 'Most snowflakes at once', 0, 30, 1, 6),
+  range('speed', 'Fall speed', 0.2, 3, 0.1, 0.5),
+  range('wind', 'Wind', -40, 40, 1, -6),
+  range('settleSpeed', 'Settling speed', 0.5, 10, 0.5, 1),
+  range('maxDepth', 'Deepest mound, of the height', 0.04, 0.25, 0.01, 0.12),
+  range('startDepth', 'Starting snow', 0, 0.1, 0.01, 0.03),
+];
+---
+
+<figure class="snow" data-snow>
+  <div class="stage" data-stage data-backdrop="eve" role="img" aria-label="Snow falling and settling into a mound"></div>
+  <form class="panel" aria-label="Snow settings" data-controls>
+    <label class="field">
+      <span>Snow colour</span>
+      <select name="palette">
+        <option value="ice">Icy blue</option>
+        <option value="frost" selected>Frosted white</option>
+        <option value="winter">Winter blue</option>
+      </select>
+    </label>
+    <label class="field">
+      <span>Background</span>
+      <select name="backdrop">
+        <option value="eve" selected>Christmas Eve</option>
+        <option value="lights">Fairy lights</option>
+        <option value="holly">Holly berry</option>
+        <option value="fireside">Fireside</option>
+        <option value="aurora">Northern lights</option>
+      </select>
+    </label>
+    {
+      ranges.map((r) => (
+        <label class="field">
+          <span>
+            {r.label} <output name={`${r.id}-out`} />
+          </span>
+          <input type="range" name={r.id} min={r.min} max={r.max} step={r.step} value={r.value} />
+        </label>
+      ))
+    }
+    <label class="check"><input type="checkbox" name="settle" checked /> Snow settles into a mound</label>
+    <div class="actions">
+      <button type="button" data-toggle>Pause</button>
+      <button type="button" data-clear>Clear the mound</button>
+      <button type="button" data-copy>Copy the snippet</button>
+    </div>
+    <p class="status" role="status" data-status></p>
+  </form>
+  <details class="code">
+    <summary>The snippet, with these settings</summary>
+    <pre tabindex="0"><code data-snippet></code></pre>
+  </details>
+</figure>
+
+<script>
+  import { snowfall } from '../../scripts/demos/snowfall.js';
+  // The file's text (Vite's ?raw), not its exports: the linter reads it as the module.
+  // oxlint-disable-next-line import/default
+  import source from '../../scripts/demos/snowfall.js?raw';
+
+  const PALETTES: Record<string, { color: string; shadow: string }> = {
+    frost: { color: '255, 255, 255', shadow: 'rgba(70, 100, 150, 0.3)' },
+    ice: { color: '176, 204, 236', shadow: 'rgba(40, 70, 120, 0.18)' },
+    winter: { color: '140, 175, 220', shadow: 'rgba(30, 55, 100, 0.18)' },
+  };
+  // The function as a reader would paste it: without this site's header comment or the export.
+  const standalone = source.replace(/^(\/\/.*\n)+\n/, '').replace(/^export function/m, 'function');
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-snow]')) {
+    const stage = root.querySelector<HTMLElement>('[data-stage]')!;
+    const form = root.querySelector<HTMLFormElement>('[data-controls]')!;
+    const code = root.querySelector<HTMLElement>('[data-snippet]')!;
+    const status = root.querySelector<HTMLElement>('[data-status]')!;
+    const toggle = root.querySelector<HTMLButtonElement>('[data-toggle]')!;
+    const field = <T extends HTMLElement>(name: string) => form.elements.namedItem(name) as T;
+    const still = () =>
+      matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.motion === 'off';
+
+    const numbers = ['density', 'snowflakes', 'maxSnowflakes', 'speed', 'wind', 'settleSpeed', 'maxDepth', 'startDepth'];
+    const read = () => ({
+      ...Object.fromEntries(numbers.map((n) => [n, Number(field<HTMLInputElement>(n).value)])),
+      settle: field<HTMLInputElement>('settle').checked,
+      ...PALETTES[field<HTMLSelectElement>('palette').value],
+    });
+    const label: Record<string, (v: number) => string> = {
+      maxSnowflakes: (v) => String(v),
+      wind: (v) => `${v} px/s`,
+      maxDepth: (v) => `${Math.round(v * 100)}%`,
+      startDepth: (v) => (v ? `${Math.round(v * 100)}%` : 'None'),
+    };
+
+    let settings = read();
+    let snow = snowfall({ ...settings, target: stage, zIndex: 0, autoplay: !still() });
+    let wanted = snow.running; // whether the reader wants it running, whatever is on screen
+
+    const show = () => {
+      for (const n of numbers) {
+        const out = form.elements.namedItem(`${n}-out`) as HTMLOutputElement;
+        const v = Number(field<HTMLInputElement>(n).value);
+        out.value = (label[n] || ((x: number) => `${x.toFixed(1)}×`))(v);
+      }
+      toggle.textContent = wanted ? 'Pause' : 'Start';
+      const lines = Object.entries(settings).map(
+        ([k, v]) => `    ${k}: ${typeof v === 'string' ? JSON.stringify(v) : v},`,
+      );
+      code.textContent = [
+        '<script>',
+        standalone,
+        '// Only snows from 1 December to 6 January (the visitor’s own date), so it can stay on the page all year',
+        '(() => {',
+        '  const now = new Date();',
+        '  if (now.getMonth() !== 11 && !(now.getMonth() === 0 && now.getDate() <= 6)) return;',
+        '  snowfall({',
+        ...lines,
+        '  });',
+        '})();',
+        `</${'script'}>`,
+      ].join('\n');
+    };
+
+    form.addEventListener('input', (e) => {
+      const name = (e.target as HTMLInputElement).name;
+      if (name === 'backdrop') stage.dataset.backdrop = field<HTMLSelectElement>('backdrop').value;
+      settings = read();
+      // The colour is drawn into the snow when it starts, so a new colour starts it again.
+      if (name === 'palette') {
+        snow.destroy();
+        snow = snowfall({ ...settings, target: stage, zIndex: 0, autoplay: wanted });
+      } // Otherwise pass only the setting that changed: setting startDepth lays fresh snow on the ground.
+      else if (name in settings) snow.set({ [name]: settings[name as keyof typeof settings] });
+      show();
+    });
+    toggle.addEventListener('click', () => {
+      wanted = !wanted;
+      if (wanted) snow.start();
+      else snow.stop();
+      show();
+    });
+    root.querySelector('[data-clear]')!.addEventListener('click', () => snow.clearPile());
+    root.querySelector('[data-copy]')!.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(code.textContent || '');
+        status.textContent = 'Copied the snippet.';
+      } catch {
+        root.querySelector('details')!.open = true;
+        status.textContent = 'Couldn’t copy: select the snippet below and copy it.';
+      }
+    });
+    // Only snow while the box is on screen.
+    new IntersectionObserver(([e]) => {
+      if (!wanted) return;
+      if (e.isIntersecting) snow.start();
+      else snow.stop();
+    }).observe(stage);
+    show();
+  }
+</script>
+
+<style>
+  /* The snow on top, the settings under it in as many columns as fit, then the snippet. */
+  .snow {
+    display: grid;
+    gap: 12px;
+    margin: 24px 0;
+  }
+  .stage {
+    position: relative;
+    height: 380px;
+    overflow: hidden;
+    border: 1px solid var(--line2);
+    border-radius: 12px;
+    background: linear-gradient(180deg, rgb(11, 22, 51) 0%, rgb(27, 45, 92) 100%);
+  }
+  /* Festive backgrounds, dark enough for white snow to show, drawn with gradients only. */
+  .stage[data-backdrop='eve'] {
+    background:
+      radial-gradient(circle at 14% 18%, rgb(255 255 255 / 0.8) 0 1px, transparent 2px),
+      radial-gradient(circle at 37% 9%, rgb(255 255 255 / 0.6) 0 1px, transparent 2px),
+      radial-gradient(circle at 63% 22%, rgb(255 255 255 / 0.7) 0 1px, transparent 2px),
+      radial-gradient(circle at 86% 12%, rgb(255 255 255 / 0.9) 0 1.5px, transparent 2.5px),
+      radial-gradient(circle at 78% 34%, rgb(255 255 255 / 0.5) 0 1px, transparent 2px),
+      radial-gradient(90% 45% at 50% 115%, rgb(255 176 90 / 0.5) 0%, rgb(255 150 80 / 0.15) 45%, transparent 75%),
+      linear-gradient(180deg, rgb(9 18 44) 0%, rgb(24 40 86) 62%, rgb(52 58 104) 100%);
+  }
+  .stage[data-backdrop='lights'] {
+    background:
+      radial-gradient(circle at 10% 16%, rgb(255 196 90 / 0.55) 0, transparent 34px),
+      radial-gradient(circle at 26% 30%, rgb(255 92 92 / 0.45) 0, transparent 40px),
+      radial-gradient(circle at 44% 14%, rgb(120 220 150 / 0.4) 0, transparent 30px),
+      radial-gradient(circle at 61% 28%, rgb(255 196 90 / 0.5) 0, transparent 44px),
+      radial-gradient(circle at 77% 12%, rgb(120 170 255 / 0.4) 0, transparent 32px),
+      radial-gradient(circle at 92% 30%, rgb(255 92 92 / 0.45) 0, transparent 38px),
+      radial-gradient(circle at 18% 62%, rgb(255 196 90 / 0.25) 0, transparent 56px),
+      radial-gradient(circle at 84% 66%, rgb(120 220 150 / 0.22) 0, transparent 60px),
+      linear-gradient(180deg, rgb(16 30 24) 0%, rgb(22 40 32) 100%);
+  }
+  .stage[data-backdrop='holly'] {
+    background:
+      radial-gradient(70% 60% at 100% 0%, rgb(255 200 110 / 0.35) 0%, transparent 60%),
+      radial-gradient(80% 80% at 45% 40%, rgb(172 34 50) 0%, rgb(122 18 34) 55%, rgb(70 10 22) 100%);
+  }
+  .stage[data-backdrop='fireside'] {
+    background:
+      radial-gradient(90% 60% at 50% 118%, rgb(255 190 80 / 0.95) 0%, rgb(232 110 36 / 0.65) 32%, transparent 72%),
+      radial-gradient(60% 40% at 15% 110%, rgb(255 140 50 / 0.45) 0%, transparent 70%),
+      linear-gradient(180deg, rgb(36 18 12) 0%, rgb(84 34 16) 100%);
+  }
+  .stage[data-backdrop='aurora'] {
+    background:
+      radial-gradient(60% 28% at 30% 22%, rgb(80 240 170 / 0.45) 0%, transparent 70%),
+      radial-gradient(55% 22% at 62% 34%, rgb(90 220 200 / 0.3) 0%, transparent 70%),
+      radial-gradient(45% 24% at 78% 18%, rgb(176 120 255 / 0.35) 0%, transparent 70%),
+      linear-gradient(180deg, rgb(6 20 32) 0%, rgb(10 40 50) 100%);
+  }
+  .panel {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr));
+    gap: 14px 20px;
+    padding: 16px;
+    border: 1px solid var(--line2);
+    border-radius: 12px;
+    background: var(--panel);
+    font-family: var(--f-body);
+    font-size: 13px;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .field > span {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    color: var(--mute);
+  }
+  output {
+    font-family: var(--f-mono);
+    color: var(--head);
+  }
+  input[type='range'] {
+    width: 100%;
+    accent-color: var(--acc);
+  }
+  select {
+    min-height: 36px;
+    padding: 0 8px;
+    border: 1px solid var(--line2);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+  }
+  .check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text);
+  }
+  .check input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--acc);
+  }
+  .actions,
+  .status {
+    grid-column: 1 / -1;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  button {
+    min-height: 40px;
+    padding: 0 14px;
+    border: 1px solid var(--line2);
+    border-radius: 20px;
+    background: var(--bg);
+    color: var(--acc);
+    font: 500 13px var(--f-body);
+    cursor: pointer;
+  }
+  button:hover {
+    border-color: var(--acc);
+  }
+  .status {
+    min-height: 1.4em;
+    margin: 0;
+    color: var(--mute);
+  }
+  .code summary {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    color: var(--acc);
+  }
+  .code pre {
+    max-height: 320px;
+    overflow: auto;
+    margin: 0;
+  }
+  @media (max-width: 600px) {
+    .stage {
+      height: 300px;
+    }
+  }
+  @media print {
+    .panel,
+    .code {
+      display: none;
+    }
+  }
+</style>
