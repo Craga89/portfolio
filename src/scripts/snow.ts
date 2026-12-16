@@ -27,6 +27,8 @@ async function start() {
       maxDepth: 0.04, // a shallow mound, so the bottom of the page stays readable
       startDepth: 0.015,
       zIndex: -1,
+      // The mound sits over the page, so the frosted panels don't blur it; the falling snow stays behind.
+      pileZIndex: 25, // under the chat bar (30) and toasts
       autoplay: true,
     });
     h.dataset.snow = '';
