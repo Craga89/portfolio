@@ -7,13 +7,17 @@ html {
   scroll-padding-top: calc(var(--hdr-h) + 12px);
   scroll-padding-bottom: 72px;
   scrollbar-color: var(--line3) var(--bg);
-  background: var(--bg);
+  /* The circuit-board pattern (tokens.css), fixed to the window while the page scrolls over it. */
+  background:
+    var(--pattern) fixed,
+    var(--bg);
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  background: var(--bg);
+  /* Clear, so the page's background on html (with its pattern) shows through. */
+  background: transparent;
   color: var(--text);
   font-family: var(--f-body);
   font-size: 16px;
