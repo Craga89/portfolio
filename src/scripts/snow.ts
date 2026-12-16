@@ -4,10 +4,10 @@
 import { motionOk } from './dom';
 import { snowSeason } from './demos/season.js';
 
-// White on the dark theme; a cool blue that shows on the light one.
+// White in both themes; on the light one a stronger shadow gives the flakes an edge.
 const COLOURS = {
   dark: { color: '255, 255, 255', shadow: 'rgba(0, 8, 24, 0.22)' },
-  light: { color: '150, 180, 215', shadow: 'rgba(30, 55, 100, 0.18)' },
+  light: { color: '255, 255, 255', shadow: 'rgba(30, 55, 100, 0.35)' },
 };
 
 async function start() {
