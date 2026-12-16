@@ -117,7 +117,16 @@ const hiveFives = defineCollection({
   loader: file('./src/data/hive-fives.yaml'),
   schema: z.object({
     date: z.string().regex(/^\d{4}-\d{2}$/),
-    dept: z.enum(['Customer Success', 'Engineering', 'Leadership', 'Operations', 'People', 'Product', 'Sales']),
+    dept: z.enum([
+      'Customer Success',
+      'Engineering',
+      'Finance',
+      'Information Security',
+      'Leadership',
+      'People',
+      'Product',
+      'Sales',
+    ]),
     quote: z.string().min(1),
   }),
 });
