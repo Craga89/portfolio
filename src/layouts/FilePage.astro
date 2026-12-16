@@ -176,7 +176,8 @@ const { tips, ...base } = Astro.props;
       margin: 0;
       padding: 24px;
       border-inline-start: 1px solid var(--line2);
-      background: var(--panel);
+      background: var(--glass-panel);
+      backdrop-filter: var(--glass-blur);
     }
     .sp:has(> :global(.side)) .top {
       display: none;

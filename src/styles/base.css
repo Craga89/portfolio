@@ -20,6 +20,16 @@ body {
   line-height: 1.7;
 }
 
+/* In season, the snow (scripts/snow.ts) falls between the page's background, on html, and its content. */
+html[data-snow] body {
+  background: transparent;
+}
+@media print {
+  html[data-snow] body > canvas {
+    display: none;
+  }
+}
+
 :where(h1, h2, h3, h4) {
   font-family: var(--f-head);
   text-wrap: balance;

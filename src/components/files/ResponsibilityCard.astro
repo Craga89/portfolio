@@ -52,7 +52,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .c-rs[data-standalone] {
     border: 1px solid var(--line2);
     border-radius: 12px;
-    background: var(--panel);
+    background: var(--glass-panel);
+    backdrop-filter: var(--glass-blur);
   }
   @media (min-width: 821px) {
     .c-rs:not([data-standalone]) {
