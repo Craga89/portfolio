@@ -55,6 +55,28 @@
   --dx: -1;
 }
 
+/* Panels on the page: solid, except while it snows (scripts/snow.ts), when they turn to frosted
+   glass, so the snow blurs as it passes behind them. Mostly the panel's own colour, so the page
+   looks the same. Solid again for more contrast or less transparency. */
+:root {
+  --glass-panel: var(--panel);
+  --glass-blur: none;
+  --glass-lane: transparent;
+}
+:root[data-snow] {
+  --glass-panel: color-mix(in srgb, var(--panel) 78%, transparent);
+  --glass-blur: blur(5px);
+  /* Behind text with no panel of its own (.c-lane in base.css): the page's background, frosted. */
+  --glass-lane: color-mix(in srgb, var(--bg) 82%, transparent);
+}
+@media (prefers-contrast: more), (prefers-reduced-transparency: reduce) {
+  :root[data-snow] {
+    --glass-panel: var(--panel);
+    --glass-blur: none;
+    --glass-lane: var(--bg);
+  }
+}
+
 :root[data-theme='light'] {
   color-scheme: light;
   --bg: #e2eee8;

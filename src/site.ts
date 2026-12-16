@@ -21,6 +21,11 @@ export const INDEXING = import.meta.env.ALLOW_INDEXING === 'true';
 export const PORTRAIT_ALT = 'Illustrated portrait of Craig Thompson smiling at his laptop';
 export const PORTRAIT_ALT_NIGHT =
   'Illustrated portrait of Craig Thompson smiling at his laptop at night, by the light of a desk lamp';
+/** In season (1 December to 6 January). */
+export const PORTRAIT_ALT_FESTIVE =
+  'Illustrated portrait of Craig Thompson in a Santa hat, smiling at his laptop beside a small Christmas tree';
+export const PORTRAIT_ALT_FESTIVE_NIGHT =
+  'Illustrated portrait of Craig Thompson in a Santa hat, smiling at his laptop at night beside a small Christmas tree';
 
 /** The one-line role, under the name. */
 export const ROLE = 'Head of Engineering · hands-on, AI-first';

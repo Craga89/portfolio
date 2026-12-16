@@ -111,7 +111,8 @@ test.describe('a German browser', () => {
     await expect(page).toHaveTitle(/^«de» Craig Thompson/);
     await expect(page.locator('h1')).toHaveText('Craig Thompson');
     // The section's aria-label is translated too, so find the prompt by its text.
-    await expect(page.locator('p[translate="no"]', { hasText: '$ whoami' })).toHaveText('$ whoami');
+    // " --festive" is part of the prompt, shown only in season (html[data-festive]).
+    await expect(page.locator('p[translate="no"]', { hasText: '$ whoami' })).toHaveText(/^\$ whoami( --festive)?$/);
     await expect(page.locator('.c-cmd').first()).toHaveText(/^\$ cat career\.log/);
     await expect(page.locator('aside select[data-tr-menu]')).toHaveValue('de');
     const untranslated = await page.evaluate(() =>

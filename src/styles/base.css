@@ -20,6 +20,33 @@ body {
   line-height: 1.7;
 }
 
+/* In season, the snow (scripts/snow.ts) falls between the page's background, on html, and its content. */
+html[data-snow] body {
+  background: transparent;
+}
+/* While it snows, a frosted lane behind a page's text column, so the snow blurs behind the text
+   instead of crossing it, and stays sharp in the margins. It's drawn behind the column rather than
+   on it: a backdrop-filter on the column would anchor the fixed elements inside it (the blog's
+   reading progress bar) to the column instead of the window. */
+html[data-snow] .c-lane {
+  position: relative;
+}
+html[data-snow] .c-lane::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--glass-lane);
+  backdrop-filter: var(--glass-blur);
+  mask-image: linear-gradient(to right, transparent, #000 32px, #000 calc(100% - 32px), transparent);
+  pointer-events: none;
+}
+@media print {
+  html[data-snow] body > canvas {
+    display: none;
+  }
+}
+
 :where(h1, h2, h3, h4) {
   font-family: var(--f-head);
   text-wrap: balance;
@@ -271,6 +298,19 @@ kbd {
 
 /* Text for one theme only, such as a toggle's "light theme" / "dark theme". Hidden text isn't read
    out, so the accessible name follows the theme without script. Without script the page is dark. */
+/* In season (html[data-festive], 1 December to 6 January): the festive touches, on screen only.
+   Print always gets the everyday page. */
+@media screen {
+  :root:not([data-festive]) .when-festive,
+  :root[data-festive] .not-festive {
+    display: none !important;
+  }
+}
+@media print {
+  .when-festive {
+    display: none !important;
+  }
+}
 :root[data-theme='dark'] .when-light,
 :root:not([data-theme]) .when-light,
 :root[data-theme='light'] .when-dark {

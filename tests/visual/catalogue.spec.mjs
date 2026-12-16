@@ -20,6 +20,8 @@ for (const scheme of /** @type {const} */ (['dark', 'light'])) {
           !updating && !existsSync(info.snapshotPath(name, { kind: 'screenshot' })),
           'a new story: no approved screenshot yet',
         );
+        // Out of season, so the festive touches (1 December to 6 January) don't come and go.
+        await page.clock.setFixedTime(new Date(2026, 5, 15, 12));
         await page.goto(s.path);
         await addStyle(page, STEADY);
         await page.evaluate(() => document.fonts.ready);
