@@ -52,7 +52,7 @@ const career = defineCollection({
   }),
 });
 
-/** Posts from the old craigsworks blogs, kept as they were written. */
+/** Blog posts: new ones, and those from the old craigsworks blogs, kept as they were written. */
 const blog = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/blog' }),
   schema: z.object({
@@ -64,6 +64,8 @@ const blog = defineCollection({
     /** The Wayback Machine copy it was recovered from. */
     archived: z.url().optional(),
     summary: z.string().optional(),
+    /** An interactive demo shown with the post (src/components/demos). */
+    demo: z.enum(['snow']).optional(),
   }),
 });
 
