@@ -7,23 +7,23 @@ html {
   scroll-padding-top: calc(var(--hdr-h) + 12px);
   scroll-padding-bottom: 72px;
   scrollbar-color: var(--line3) var(--bg);
-  background: var(--bg);
+  /* The circuit-board pattern (tokens.css), fixed to the window while the page scrolls over it. */
+  background:
+    var(--pattern) fixed,
+    var(--bg);
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  background: var(--bg);
+  /* Clear, so the page's background on html (with its pattern) shows through. */
+  background: transparent;
   color: var(--text);
   font-family: var(--f-body);
   font-size: 16px;
   line-height: 1.7;
 }
 
-/* In season, the snow (scripts/snow.ts) falls between the page's background, on html, and its content. */
-html[data-snow] body {
-  background: transparent;
-}
 /* While it snows, a frosted lane behind a page's text column, so the snow blurs behind the text
    instead of crossing it, and stays sharp in the margins. It's drawn behind the column rather than
    on it: a backdrop-filter on the column would anchor the fixed elements inside it (the blog's
