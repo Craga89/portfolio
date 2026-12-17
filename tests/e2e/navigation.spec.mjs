@@ -106,6 +106,31 @@ for (const path of ['case-studies/monorepo/', 'blog/', 'cv/']) {
   });
 }
 
+// Festive mode from search and jump: out of season it turns on (snow, the Santa hat portrait) and
+// stays on across pages; turned off again, it's back to how the season has it.
+test('festive mode turns on and off from search and jump', { tag: '@desktop' }, async ({ page }) => {
+  await page.clock.setFixedTime(new Date(2026, 5, 15, 12));
+  await page.goto('/');
+  const html = page.locator('html');
+  await expect(html).not.toHaveAttribute('data-festive');
+  const run = async () => {
+    await page.keyboard.press('Control+k');
+    await page.locator('#c-pal-field').fill('festive');
+    await page.keyboard.press('Enter');
+  };
+  await run();
+  await expect(html).toHaveAttribute('data-festive', '');
+  await expect(page.locator('.when-festive.when-dark, .when-festive.when-light').filter({ visible: true })).toHaveCount(
+    1,
+  );
+  await page.goto('blog/');
+  await expect(html).toHaveAttribute('data-festive', '');
+  await run();
+  await expect(html).not.toHaveAttribute('data-festive');
+  await expect(html).not.toHaveAttribute('data-snow');
+  expect(await page.evaluate(() => localStorage.getItem('festive'))).toBeNull();
+});
+
 test('a link that asks ask.sh answers on arrival', async ({ page }) => {
   await page.goto('/?ask=whoami#ask');
   await expect(page.locator('#ask [data-ask-log]')).toContainText('Craig Thompson');
