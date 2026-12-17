@@ -93,6 +93,7 @@ const terms = (await Promise.all(ids.map((id) => getEntry('glossary', id)))).fil
     padding: 10px 14px;
     border: 1px solid var(--line3);
     border-radius: 8px;
+    background: var(--bg); /* solid over the page's pattern and the snow */
     text-decoration: none;
   }
   .pn span {
@@ -126,6 +127,7 @@ const terms = (await Promise.all(ids.map((id) => getEntry('glossary', id)))).fil
     padding: 0 12px;
     border: 1px solid var(--line3);
     border-radius: 6px;
+    background: var(--bg); /* solid over the page's pattern and the snow */
     font-family: var(--f-mono);
     font-size: 13px;
     text-decoration: none;
