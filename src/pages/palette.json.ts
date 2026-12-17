@@ -55,6 +55,13 @@ export const GET: APIRoute = async () => {
     },
     { icon: '◐', label: 'Switch theme', kind: 'action', action: 'theme', kw: 'theme dark light mode colours' },
     { icon: '‖', label: 'Pause or play animations', kind: 'action', action: 'motion', kw: 'motion animation stop' },
+    {
+      icon: '❄',
+      label: 'Festive mode on or off',
+      kind: 'action',
+      action: 'festive',
+      kw: 'christmas snow santa holiday festive xmas',
+    },
     { icon: '↗', label: 'Share this page', kind: 'action', action: 'share', kw: 'send' },
     { icon: '⌨', label: 'Keyboard shortcuts', kind: 'action', action: 'keys', kw: 'keys help hotkeys' },
   );

@@ -8,6 +8,7 @@ import { copyText } from './copy';
 import { note } from './toast';
 import { theme, toggleTheme } from './theme';
 import { motionOff, toggleMotion } from './motion';
+import { festiveOn, toggleFestive } from './festive';
 import { EMAIL } from '../site';
 import type { PaletteItem } from '../lib/palette';
 
@@ -30,7 +31,7 @@ const loaded = (async () => {
   }
 })();
 
-/** The theme and motion items say what they'll do now. */
+/** The theme, motion and festive items say what they'll do now. */
 const label = (o: PaletteItem) =>
   o.action === 'theme'
     ? `Switch to ${theme() === 'light' ? 'dark' : 'light'} theme`
@@ -38,7 +39,9 @@ const label = (o: PaletteItem) =>
       ? motionOff()
         ? 'Play animations'
         : 'Pause animations'
-      : o.label;
+      : o.action === 'festive'
+        ? `Turn festive mode ${festiveOn() ? 'off' : 'on'}`
+        : o.label;
 
 function search(q: string): PaletteItem[] {
   const ql = q.trim().toLowerCase();
@@ -112,6 +115,8 @@ function run(o: PaletteItem | undefined) {
       return toggleTheme();
     case 'motion':
       return toggleMotion();
+    case 'festive':
+      return toggleFestive();
     case 'keys':
       return $<HTMLDialogElement>('#c-keys')?.showModal();
     case 'share':

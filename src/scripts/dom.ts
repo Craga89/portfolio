@@ -26,6 +26,13 @@ export const store = {
       // Blocked storage: the choice lasts this visit.
     }
   },
+  remove(key: string) {
+    try {
+      localStorage.removeItem(key);
+    } catch {
+      // Blocked storage: nothing was saved.
+    }
+  },
 };
 
 /** Run once the page has loaded and gone quiet. */
