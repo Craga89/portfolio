@@ -26,6 +26,11 @@ updates:
       # when astro check supports emnapi 2.
       - dependency-name: '@emnapi/runtime'
         update-types: ['version-update:semver-major']
+      # Held at 0.82 in package.json: oxfmt 0.83 formats .astro files natively (a breaking change)
+      # and reflows the markup of every component, which changes the whitespace in the built pages.
+      # Remove both when that reformat has had its own pull request and a screenshot review.
+      - dependency-name: oxfmt
+        update-types: ['version-update:semver-minor', 'version-update:semver-major']
   - package-ecosystem: github-actions
     directory: /
     schedule:
