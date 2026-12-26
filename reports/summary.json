@@ -1,0 +1,581 @@
+{
+  "mobile": {
+    "runs": 3,
+    "scores": {
+      "performance": 94,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "first-contentful-paint": 2197,
+      "largest-contentful-paint": 2515,
+      "total-blocking-time": 42,
+      "cumulative-layout-shift": 0,
+      "speed-index": 2197,
+      "interactive": 2899
+    },
+    "totalBytes": 229663,
+    "lcpElement": "[{\"type\":\"table\",\"headings\":[{\"key\":\"node\",\"valueType\":\"node\",\"label\":\"Element\"}],\"items\":[{\"node\":{\"type\":\"node\",\"lhId\":\"page-0-P\",\"path\":\"1,HTML,1,BODY,4,DIV,1,MAIN,0,SECTION,0,DIV,3,DIV,2,DIV,1,P\",\"selector\":\"div.term > div.body > div#about > p\",\"boundingRect\":{\"top\":482,\"bottom\":727,\"left\":41,\"right\":371,\"width\":330,\"height\":245},\"snippet\":\"<p>\",\"nodeLabel\":\"I’m a hands-on, full-stack engineer",
+    "failing": [
+      {
+        "category": "performance",
+        "id": "first-contentful-paint",
+        "title": "First Contentful Paint",
+        "score": 0.77,
+        "display": "2.2 s",
+        "items": []
+      },
+      {
+        "category": "performance",
+        "id": "largest-contentful-paint",
+        "title": "Largest Contentful Paint",
+        "score": 0.84,
+        "display": "2.8 s",
+        "items": []
+      },
+      {
+        "category": "performance",
+        "id": "cache-insight",
+        "title": "Use efficient cache lifetimes",
+        "score": 0,
+        "display": "Est savings of 4 KiB",
+        "items": [
+          {
+            "url": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+            "wastedBytes": 4189.6,
+            "totalBytes": 10474
+          }
+        ]
+      },
+      {
+        "category": "performance",
+        "id": "image-delivery-insight",
+        "title": "Improve image delivery",
+        "score": 0.5,
+        "display": "Est savings of 13 KiB",
+        "items": [
+          {
+            "url": "https://craigthompson.dev/assets/portrait-festive.Bh0F1BFX_fEXUx.avif",
+            "wastedBytes": 13085,
+            "totalBytes": 13782
+          }
+        ]
+      },
+      {
+        "category": "performance",
+        "id": "network-dependency-tree-insight",
+        "title": "Network dependency tree",
+        "score": 0,
+        "display": "",
+        "items": [
+          {
+            "value": {
+              "type": "network-tree",
+              "chains": {
+                "A3334917130A3583E385CD8E774A8382": {
+                  "url": "https://craigthompson.dev/",
+                  "navStartToEndTime": 109,
+                  "transferSize": 78887,
+                  "isLongest": true,
+                  "children": {
+                    "2820.13": {
+                      "url": "https://craigthompson.dev/assets/index.astro_astro_type_script_index_0_lang.DMyP-hEI.js",
+                      "navStartToEndTime": 155,
+                      "transferSize": 18177,
+                      "isLongest": true,
+                      "children": {
+                        "2820.17": {
+                          "url": "https://craigthompson.dev/assets/toast.CtcUGk1x.js",
+                          "navStartToEndTime": 279,
+                          "transferSize": 1296,
+                          "isLongest": true,
+                          "children": {
+                            "2820.34": {
+                              "url": "https://craigthompson.dev/cdn-cgi/rum?",
+                              "navStartToEndTime": 373,
+                              "transferSize": 458,
+                              "isLongest": true,
+                              "children": {}
+                            }
+                          }
+                        },
+                        "2820.20": {
+                          "url": "https://craigthompson.dev/assets/site.D5SW1Rfy.js",
+                          "navStartToEndTime": 278,
+                          "transferSize": 764,
+                          "children": {}
+                        },
+                        "2820.18": {
+                          "url": "https://craigthompson.dev/assets/copy.s2LT2J6k.js",
+                          "navStartToEndTime": 181,
+                          "transferSize": 1084,
+                          "children": {}
+                        },
+                        "2820.19": {
+                          "url": "https://craigthompson.dev/assets/navigate.Suq7XmLc.js",
+                          "navStartToEndTime": 179,
+                          "transferSize": 753,
+                          "children": {}
+                        }
+                      }
+                    },
+                    "2820.14": {
+                      "url": "https://craigthompson.dev/assets/Base.astro_astro_type_script_index_0_lang.CchSOvlO.js",
+                      "navStartToEndTime": 174,
+                      "transferSize": 6254,
+                      "children": {
+                        "2820.21": {
+                          "url": "https://craigthompson.dev/assets/clock.pKjzpre2.js",
+                          "navStartToEndTime": 279,
+                          "transferSize": 1712,
+                          "children": {
+                            "2820.33": {
+                              "url": "https://craigthompson.dev/assets/snowfall.B0QcVYzX.js",
+                              "navStartToEndTime": 347,
+                              "transferSize": 3494,
+                              "children": {}
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "2820.6": {
+                      "url": "https://craigthompson.dev/assets/PreviewBar.astro_astro_type_script_index_0_lang.Dy7vUPrF.js",
+                      "navStartToEndTime": 138,
+                      "transferSize": 1214,
+                      "children": {
+                        "2820.16": {
+                          "url": "https://craigthompson.dev/assets/url.BcguYqzw.js",
+                          "navStartToEndTime": 280,
+                          "transferSize": 676,
+                          "children": {}
+                        }
+                      }
+                    },
+                    "2820.15": {
+                      "url": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+                      "navStartToEndTime": 156,
+                      "transferSize": 10474,
+                      "children": {}
+                    }
+                  }
+                }
+              },
+              "longestChain": {
+                "duration": 373
+              }
+            }
+          },
+          {
+            "description": "[preconnect](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect/) hints help the browser establish a connection earlier in the page load, saving time when the first request for that origin is made. The following are the origins that the page preconnected to.",
+            "value": {
+              "type": "text",
+              "value": "no origins were preconnected"
+            }
+          },
+          {
+            "description": "Add [preconnect](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect/) hints to your most important origins, but try to use no more than 4.",
+            "value": {
+              "type": "table",
+              "headings": [
+                {
+                  "key": "origin",
+                  "valueType": "text",
+                  "label": "Origin"
+                },
+                {
+                  "key": "wastedMs",
+                  "valueType": "ms",
+                  "label": "Est LCP savings"
+                }
+              ],
+              "items": [
+                {
+                  "origin": "https://static.cloudflareinsights.com",
+                  "wastedMs": 62.086
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "category": "performance",
+        "id": "unused-css-rules",
+        "title": "Reduce unused CSS",
+        "score": 0.5,
+        "display": "Est savings of 16 KiB",
+        "items": [
+          {
+            "url": "@font-face{font-family:Big Shoulders Display;font-style:normal;font-weight:600 900; … } …",
+            "wastedBytes": 16494,
+            "totalBytes": 26012
+          }
+        ]
+      },
+      {
+        "category": "performance",
+        "id": "legacy-javascript",
+        "title": "Avoid serving legacy JavaScript to modern browsers",
+        "score": 0.5,
+        "display": "Est savings of 10 KiB",
+        "items": [
+          {
+            "url": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+            "wastedBytes": 10410,
+            "totalBytes": 0
+          }
+        ]
+      },
+      {
+        "category": "performance",
+        "id": "uses-long-cache-ttl",
+        "title": "Serve static assets with an efficient cache policy",
+        "score": 0.5,
+        "display": "1 resource found",
+        "items": [
+          {
+            "url": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+            "wastedBytes": 4189.6,
+            "totalBytes": 10474
+          }
+        ]
+      },
+      {
+        "category": "performance",
+        "id": "dom-size",
+        "title": "Avoid an excessive DOM size",
+        "score": 0,
+        "display": "3,318 elements",
+        "items": [
+          {
+            "value": {
+              "type": "numeric",
+              "granularity": 1,
+              "value": 3318
+            }
+          },
+          {
+            "node": "<span class=\"fill\" data-astro-cid-oahdww5h=\"\">",
+            "value": {
+              "type": "numeric",
+              "granularity": 1,
+              "value": 15
+            }
+          },
+          {
+            "node": "<div class=\"grid\" role=\"img\" aria-label=\"59 merged pull requests to other projects from 2012 to 2026, busiest in 20…\" data-astro-cid-pipslqh7=\"\">",
+            "value": {
+              "type": "numeric",
+              "granularity": 1,
+              "value": 80
+            }
+          }
+        ]
+      },
+      {
+        "category": "performance",
+        "id": "mainthread-work-breakdown",
+        "title": "Minimize main-thread work",
+        "score": 0,
+        "display": "2.6 s",
+        "items": [
+          {},
+          {},
+          {},
+          {},
+          {}
+        ]
+      },
+      {
+        "category": "performance",
+        "id": "largest-contentful-paint-element",
+        "title": "Largest Contentful Paint element",
+        "score": 0,
+        "display": "2,750 ms",
+        "items": [
+          {},
+          {}
+        ]
+      },
+      {
+        "category": "accessibility",
+        "id": "aria-allowed-role",
+        "title": "Uses ARIA roles on incompatible elements",
+        "score": 0,
+        "display": "",
+        "items": [
+          {
+            "node": "<article class=\"c-rs c-pop\" id=\"rp-lead\" role=\"tabpanel\" aria-label=\"leadership.md\" data-astro-cid-ooime6zq=\"\">"
+          },
+          {
+            "node": "<article class=\"c-pop case\" id=\"cp-mono\" role=\"tabpanel\" aria-label=\"monorepo.md\" data-astro-cid-w6e7c2ve=\"\">"
+          }
+        ]
+      }
+    ]
+  },
+  "desktop": {
+    "runs": 3,
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "first-contentful-paint": 583,
+      "largest-contentful-paint": 678,
+      "total-blocking-time": 0,
+      "cumulative-layout-shift": 0.006,
+      "speed-index": 603,
+      "interactive": 678
+    },
+    "totalBytes": 229645,
+    "lcpElement": "[{\"type\":\"table\",\"headings\":[{\"key\":\"node\",\"valueType\":\"node\",\"label\":\"Element\"}],\"items\":[{\"node\":{\"type\":\"node\",\"lhId\":\"page-0-P\",\"path\":\"1,HTML,1,BODY,4,DIV,1,MAIN,0,SECTION,0,DIV,3,DIV,2,DIV,1,P\",\"selector\":\"div.term > div.body > div#about > p\",\"boundingRect\":{\"top\":470,\"bottom\":579,\"left\":95,\"right\":960,\"width\":865,\"height\":109},\"snippet\":\"<p>\",\"nodeLabel\":\"I’m a hands-on, full-stack engineer",
+    "failing": [
+      {
+        "category": "performance",
+        "id": "cache-insight",
+        "title": "Use efficient cache lifetimes",
+        "score": 0.5,
+        "display": "Est savings of 4 KiB",
+        "items": [
+          {
+            "url": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+            "wastedBytes": 4189.6,
+            "totalBytes": 10474
+          }
+        ]
+      },
+      {
+        "category": "performance",
+        "id": "network-dependency-tree-insight",
+        "title": "Network dependency tree",
+        "score": 0,
+        "display": "",
+        "items": [
+          {
+            "value": {
+              "type": "network-tree",
+              "chains": {
+                "E63A06F7DBDD4A176543350BFD305EC0": {
+                  "url": "https://craigthompson.dev/",
+                  "navStartToEndTime": 83,
+                  "transferSize": 78896,
+                  "isLongest": true,
+                  "children": {
+                    "3423.14": {
+                      "url": "https://craigthompson.dev/assets/Base.astro_astro_type_script_index_0_lang.CchSOvlO.js",
+                      "navStartToEndTime": 212,
+                      "transferSize": 6248,
+                      "isLongest": true,
+                      "children": {
+                        "3423.28": {
+                          "url": "https://craigthompson.dev/assets/toast.CtcUGk1x.js",
+                          "navStartToEndTime": 239,
+                          "transferSize": 1296,
+                          "isLongest": true,
+                          "children": {
+                            "3423.34": {
+                              "url": "https://craigthompson.dev/cdn-cgi/rum?",
+                              "navStartToEndTime": 399,
+                              "transferSize": 451,
+                              "isLongest": true,
+                              "children": {}
+                            }
+                          }
+                        },
+                        "3423.29": {
+                          "url": "https://craigthompson.dev/assets/clock.pKjzpre2.js",
+                          "navStartToEndTime": 252,
+                          "transferSize": 1711,
+                          "children": {
+                            "3423.33": {
+                              "url": "https://craigthompson.dev/assets/snowfall.B0QcVYzX.js",
+                              "navStartToEndTime": 327,
+                              "transferSize": 3494,
+                              "children": {}
+                            }
+                          }
+                        },
+                        "3423.30": {
+                          "url": "https://craigthompson.dev/assets/copy.s2LT2J6k.js",
+                          "navStartToEndTime": 254,
+                          "transferSize": 1079,
+                          "children": {}
+                        },
+                        "3423.31": {
+                          "url": "https://craigthompson.dev/assets/site.D5SW1Rfy.js",
+                          "navStartToEndTime": 240,
+                          "transferSize": 758,
+                          "children": {}
+                        }
+                      }
+                    },
+                    "3423.13": {
+                      "url": "https://craigthompson.dev/assets/index.astro_astro_type_script_index_0_lang.DMyP-hEI.js",
+                      "navStartToEndTime": 213,
+                      "transferSize": 18183,
+                      "children": {
+                        "3423.32": {
+                          "url": "https://craigthompson.dev/assets/navigate.Suq7XmLc.js",
+                          "navStartToEndTime": 261,
+                          "transferSize": 752,
+                          "children": {}
+                        }
+                      }
+                    },
+                    "3423.6": {
+                      "url": "https://craigthompson.dev/assets/PreviewBar.astro_astro_type_script_index_0_lang.Dy7vUPrF.js",
+                      "navStartToEndTime": 104,
+                      "transferSize": 1218,
+                      "children": {
+                        "3423.16": {
+                          "url": "https://craigthompson.dev/assets/url.BcguYqzw.js",
+                          "navStartToEndTime": 214,
+                          "transferSize": 674,
+                          "children": {}
+                        }
+                      }
+                    },
+                    "3423.15": {
+                      "url": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+                      "navStartToEndTime": 212,
+                      "transferSize": 10474,
+                      "children": {}
+                    }
+                  }
+                }
+              },
+              "longestChain": {
+                "duration": 399
+              }
+            }
+          },
+          {
+            "description": "[preconnect](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect/) hints help the browser establish a connection earlier in the page load, saving time when the first request for that origin is made. The following are the origins that the page preconnected to.",
+            "value": {
+              "type": "text",
+              "value": "no origins were preconnected"
+            }
+          },
+          {
+            "description": "Add [preconnect](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect/) hints to your most important origins, but try to use no more than 4.",
+            "value": {
+              "type": "table",
+              "headings": [
+                {
+                  "key": "origin",
+                  "valueType": "text",
+                  "label": "Origin"
+                },
+                {
+                  "key": "wastedMs",
+                  "valueType": "ms",
+                  "label": "Est LCP savings"
+                }
+              ],
+              "items": [
+                {
+                  "origin": "https://static.cloudflareinsights.com",
+                  "wastedMs": 51.953
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "category": "performance",
+        "id": "unused-css-rules",
+        "title": "Reduce unused CSS",
+        "score": 0.5,
+        "display": "Est savings of 15 KiB",
+        "items": [
+          {
+            "url": "@font-face{font-family:Big Shoulders Display;font-style:normal;font-weight:600 900; … } …",
+            "wastedBytes": 15670,
+            "totalBytes": 26012
+          }
+        ]
+      },
+      {
+        "category": "performance",
+        "id": "legacy-javascript",
+        "title": "Avoid serving legacy JavaScript to modern browsers",
+        "score": 0.5,
+        "display": "Est savings of 10 KiB",
+        "items": [
+          {
+            "url": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+            "wastedBytes": 10410,
+            "totalBytes": 0
+          }
+        ]
+      },
+      {
+        "category": "performance",
+        "id": "uses-long-cache-ttl",
+        "title": "Serve static assets with an efficient cache policy",
+        "score": 0.5,
+        "display": "1 resource found",
+        "items": [
+          {
+            "url": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+            "wastedBytes": 4189.6,
+            "totalBytes": 10474
+          }
+        ]
+      },
+      {
+        "category": "performance",
+        "id": "dom-size",
+        "title": "Avoid an excessive DOM size",
+        "score": 0.5,
+        "display": "3,318 elements",
+        "items": [
+          {
+            "value": {
+              "type": "numeric",
+              "granularity": 1,
+              "value": 3318
+            }
+          },
+          {
+            "node": "<span class=\"fill\" data-astro-cid-oahdww5h=\"\">",
+            "value": {
+              "type": "numeric",
+              "granularity": 1,
+              "value": 15
+            }
+          },
+          {
+            "node": "<div class=\"grid\" role=\"img\" aria-label=\"59 merged pull requests to other projects from 2012 to 2026, busiest in 20…\" data-astro-cid-pipslqh7=\"\">",
+            "value": {
+              "type": "numeric",
+              "granularity": 1,
+              "value": 80
+            }
+          }
+        ]
+      },
+      {
+        "category": "accessibility",
+        "id": "aria-allowed-role",
+        "title": "Uses ARIA roles on incompatible elements",
+        "score": 0,
+        "display": "",
+        "items": [
+          {
+            "node": "<article class=\"c-rs c-pop\" id=\"rp-lead\" role=\"tabpanel\" aria-label=\"leadership.md\" data-astro-cid-ooime6zq=\"\">"
+          },
+          {
+            "node": "<article class=\"c-pop case\" id=\"cp-mono\" role=\"tabpanel\" aria-label=\"monorepo.md\" data-astro-cid-w6e7c2ve=\"\">"
+          }
+        ]
+      }
+    ]
+  }
+}
