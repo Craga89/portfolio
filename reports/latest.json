@@ -1,0 +1,11 @@
+{
+  "url": "the built site",
+  "at": "2026-12-26T13:53:50.359Z",
+  "axe": "4.14.1",
+  "standard": "WCAG 2.2 AA",
+  "tests": 274,
+  "axeRuns": 610,
+  "violations": [],
+  "failures": [],
+  "pass": true
+}
